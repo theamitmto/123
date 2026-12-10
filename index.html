@@ -293,12 +293,12 @@
     <header class="sticky top-0 z-50 w-full bg-[var(--st-card)] backdrop-blur-2xl border-b border-[var(--st-border)] px-3.5 sm:px-5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 shadow-sm transition-all">
       <div class="max-w-lg mx-auto">
         
-        <!-- Primary Row: Profile Badge & Quick Action Hub -->
+        <!-- Primary Row: Clean Brand Identity & Single Consolidated Menu Button -->
         <div class="flex items-center justify-between gap-2.5">
           
           <!-- Student Identity Card -->
           <div class="flex items-center gap-3 min-w-0 flex-1">
-            <div onclick="openExamSetupModal()" class="relative cursor-pointer flex-shrink-0 active:scale-90 transition-all duration-200 group" title="Change Profile">
+            <div onclick="window.SmartStudyMenu && window.SmartStudyMenu.openMenu()" class="relative cursor-pointer flex-shrink-0 active:scale-90 transition-all duration-200 group" title="Open Workspace Menu">
               <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-sky-500 via-blue-600 to-indigo-600 flex items-center justify-center text-white text-lg font-black shadow-md shadow-sky-500/25 ring-2 ring-sky-400/25 group-hover:shadow-glow-sky">
                 🎯
               </div>
@@ -307,33 +307,19 @@
 
             <div class="min-w-0 flex-1">
               <span class="text-[10px] uppercase tracking-widest font-extrabold text-sky-600 dark:text-sky-400 block">Smart Study Pro</span>
-              <span class="text-sm sm:text-base font-display font-extrabold tracking-tight text-[var(--st-text-head)] truncate block max-w-[165px] sm:max-w-[230px]" id="displayHeaderStudentName">
+              <span class="text-sm sm:text-base font-display font-extrabold tracking-tight text-[var(--st-text-head)] truncate block max-w-[180px] sm:max-w-[260px]" id="displayHeaderStudentName">
                 Aspirant
               </span>
             </div>
           </div>
 
-          <!-- Quick Action Buttons Hub (44px+ Thumb Targets) -->
-          <div class="flex items-center gap-2 flex-shrink-0">
-            <!-- Add Subject (+) Action -->
-            <button type="button" onclick="openSubjectModal()" class="h-11 px-3.5 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white font-extrabold text-sm flex items-center justify-center gap-1.5 shadow-md shadow-sky-500/30 active:scale-95 transition-all hover:brightness-110" title="Add New Subject">
-              <span class="text-base leading-none">+</span>
-              <span class="text-xs font-bold">Subject</span>
-            </button>
-
-            <!-- Manage Settings -->
-            <button type="button" onclick="openManageDrawer()" class="w-11 h-11 rounded-2xl st-subtle text-base flex items-center justify-center text-[var(--st-text-head)] active:scale-90 transition-all hover:border-sky-500/40 shadow-sm" title="Manage Subjects">
-              ⚙️
-            </button>
-
-            <!-- Theme Toggle -->
-            <button type="button" onclick="toggleAppTheme()" class="w-11 h-11 rounded-2xl st-subtle text-base flex items-center justify-center text-[var(--st-text-head)] active:scale-90 transition-all hover:border-sky-500/40 shadow-sm" title="Toggle Theme">
-              <span id="mobileThemeIcon">🌙</span>
-            </button>
-
-            <!-- Cloud Account / Logout Button -->
-            <button type="button" onclick="window.SmartStudyFirebaseAuth && window.SmartStudyFirebaseAuth.handleLogout()" id="btnHeaderCloudLogout" class="hidden w-11 h-11 rounded-2xl st-subtle border border-rose-500/25 hover:border-rose-500/50 bg-rose-500/5 text-rose-500 text-sm flex items-center justify-center active:scale-90 transition-all shadow-sm" title="Sign Out">
-              🚪
+          <!-- Single Consolidated Menu Trigger Button -->
+          <div class="flex items-center flex-shrink-0">
+            <button type="button" id="btnHeaderConsolidatedMenu" onclick="window.SmartStudyMenu && window.SmartStudyMenu.toggleMenu()" aria-expanded="false" aria-controls="headerConsolidatedMenuDrawer" class="min-h-[44px] h-11 px-4 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md shadow-sky-500/30 active:scale-95 transition-all hover:brightness-110" title="Open All Sections, Profile, Backup & Account Menu">
+              <svg class="w-4 h-4 stroke-current" fill="none" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+              </svg>
+              <span>Menu</span>
             </button>
           </div>
 
@@ -342,40 +328,163 @@
       </div>
     </header>
 
-    <!-- FLOATING NAVIGATION DOCK PLACED OUTSIDE & DIRECTLY BELOW HEADER -->
-    <div class="w-full px-3.5 sm:px-5 pt-3.5 max-w-lg mx-auto">
-      <nav class="p-1.5 rounded-3xl st-glass border border-[var(--st-border)] shadow-md">
-        <div class="grid grid-cols-5 gap-1">
-          <button type="button" onclick="switchTab('matrix')" id="navBtn_matrix" class="min-h-[44px] py-2 px-1 rounded-2xl text-white bg-gradient-to-r from-sky-500 to-blue-600 font-extrabold text-[11px] flex flex-col sm:flex-row items-center justify-center gap-1 shadow-md shadow-sky-500/25 transition-all active:scale-95">
-            <span class="text-sm leading-none">📋</span>
-            <span class="text-[10px] font-extrabold tracking-tight truncate max-w-full">Matrix</span>
+    <!-- CONSOLIDATED HEADER MENU DRAWER & BACKDROP (z-[1200]) -->
+    <div id="headerMenuBackdrop" onclick="window.SmartStudyMenu && window.SmartStudyMenu.closeMenu()" class="fixed inset-0 z-[1190] bg-slate-950/60 backdrop-blur-sm hidden transition-opacity"></div>
+    <aside id="headerConsolidatedMenuDrawer" role="dialog" aria-modal="true" aria-label="Workspace Menu" class="fixed top-0 right-0 bottom-0 z-[1200] w-full max-w-[340px] st-glass border-l border-[var(--st-border)] shadow-2xl hidden flex flex-col overflow-hidden bg-[var(--st-card-solid)]">
+      
+      <!-- Drawer Top Header -->
+      <div class="px-4 pt-[max(0.9rem,env(safe-area-inset-top))] pb-3 border-b border-[var(--st-border)] flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center text-white text-base font-black shadow-sm flex-shrink-0">
+            🎯
+          </div>
+          <div class="min-w-0">
+            <span class="text-[9.5px] font-mono font-black uppercase tracking-wider text-sky-600 dark:text-sky-400 block">Command Center</span>
+            <h3 class="font-display font-extrabold text-sm text-[var(--st-text-head)] truncate">Smart Study Pro Menu</h3>
+          </div>
+        </div>
+        <button type="button" onclick="window.SmartStudyMenu && window.SmartStudyMenu.closeMenu()" class="w-10 h-10 rounded-xl st-subtle flex items-center justify-center text-base text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] active:scale-90 transition-all" aria-label="Close Menu">
+          ✕
+        </button>
+      </div>
+
+      <!-- Scrollable Drawer Body -->
+      <div class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-4">
+        
+        <!-- 1. LIVE USER PROFILE & MORE INFO SUMMARY CARD -->
+        <div class="p-3.5 rounded-2xl st-subtle border border-sky-500/25 bg-gradient-to-br from-sky-500/10 via-blue-500/5 to-transparent space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse flex-shrink-0"></span>
+                <span class="text-[9px] font-mono font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Live Synced Profile</span>
+              </div>
+              <p id="menuProfileName" class="font-display font-extrabold text-sm text-[var(--st-text-head)] truncate mt-0.5">Aspirant</p>
+              <p id="menuProfileEmail" class="text-[11px] font-mono text-[var(--st-text-muted)] truncate">Not signed in</p>
+            </div>
+            <button type="button" onclick="window.SmartStudyMenu && window.SmartStudyMenu.openEditProfileModal()" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-sky-500 text-white font-extrabold text-[11px] shadow-sm active:scale-95 transition-all flex-shrink-0">
+              ✏️ Edit Profile
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5 pt-1.5 border-t border-[var(--st-border)] text-[10px] font-mono">
+            <div class="p-1.5 rounded-lg bg-black/[0.03] dark:bg-white/[0.03] truncate">
+              <span class="text-[var(--st-text-muted)] block text-[8.5px]">EXAM & STAGE</span>
+              <span id="menuProfileExam" class="font-bold text-[var(--st-text-head)] truncate block">UPSC CSE</span>
+            </div>
+            <div class="p-1.5 rounded-lg bg-black/[0.03] dark:bg-white/[0.03] truncate">
+              <span class="text-[var(--st-text-muted)] block text-[8.5px]">MORE INFO</span>
+              <span id="menuProfileMoreInfo" class="font-bold text-[var(--st-text-head)] truncate block">8h/day • Target</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. ALL APP SECTIONS / NAVIGATION TABS -->
+        <div class="space-y-1.5">
+          <span class="text-[10px] font-black uppercase tracking-wider text-[var(--st-text-muted)] px-1 block">App Sections & Navigation</span>
+          
+          <button type="button" onclick="window.SmartStudyMenu && window.SmartStudyMenu.navigateSection('matrix')" id="menuItem_matrix" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl bg-sky-500/15 border border-sky-500/30 text-sky-600 dark:text-sky-400 font-extrabold text-xs flex items-center justify-between active:scale-98 transition-all">
+            <span class="flex items-center gap-2.5"><span class="text-base">📋</span> <span>Dashboard & Study Matrix</span></span>
+            <span class="text-[10px] font-mono">ACTIVE</span>
           </button>
 
-          <button type="button" onclick="switchTab('spacedhub')" id="navBtn_spacedhub" class="min-h-[44px] py-2 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition-all active:scale-95">
-            <span class="text-sm leading-none">🔁</span>
-            <span class="text-[10px] font-bold tracking-tight truncate max-w-full">Revision</span>
+          <button type="button" onclick="window.SmartStudyMenu && window.SmartStudyMenu.navigateSection('spacedhub')" id="menuItem_spacedhub" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl st-subtle border border-transparent hover:border-[var(--st-border)] text-[var(--st-text-head)] font-bold text-xs flex items-center justify-between active:scale-98 transition-all">
+            <span class="flex items-center gap-2.5"><span class="text-base">🔁</span> <span>1-7-30 Revision Hub</span></span>
+            <span class="text-[10px] text-[var(--st-text-muted)]">➔</span>
           </button>
 
-          <button type="button" onclick="switchTab('feynman')" id="navBtn_feynman" class="min-h-[44px] py-2 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition-all active:scale-95">
-            <span class="text-sm leading-none">💡</span>
-            <span class="text-[10px] font-bold tracking-tight truncate max-w-full">Recall</span>
+          <button type="button" onclick="window.SmartStudyMenu && window.SmartStudyMenu.navigateSection('feynman')" id="menuItem_feynman" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl st-subtle border border-transparent hover:border-[var(--st-border)] text-[var(--st-text-head)] font-bold text-xs flex items-center justify-between active:scale-98 transition-all">
+            <span class="flex items-center gap-2.5"><span class="text-base">💡</span> <span>Feynman Active Recall</span></span>
+            <span class="text-[10px] text-[var(--st-text-muted)]">➔</span>
           </button>
 
-          <button type="button" onclick="switchTab('analytics')" id="navBtn_analytics" class="min-h-[44px] py-2 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition-all active:scale-95">
-            <span class="text-sm leading-none">📈</span>
-            <span class="text-[10px] font-bold tracking-tight truncate max-w-full">Charts</span>
+          <button type="button" onclick="window.SmartStudyMenu && window.SmartStudyMenu.navigateSection('analytics')" id="menuItem_analytics" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl st-subtle border border-transparent hover:border-[var(--st-border)] text-[var(--st-text-head)] font-bold text-xs flex items-center justify-between active:scale-98 transition-all">
+            <span class="flex items-center gap-2.5"><span class="text-base">📈</span> <span>Analytics & Study Clock</span></span>
+            <span class="text-[10px] text-[var(--st-text-muted)]">➔</span>
           </button>
 
-          <button type="button" onclick="window.ExamSyllabusModule && window.ExamSyllabusModule.activateTab()" id="navBtn_examtracker" class="min-h-[44px] py-2 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition-all active:scale-95">
-            <span class="text-sm leading-none">🎓</span>
-            <span class="text-[10px] font-bold tracking-tight truncate max-w-full">Syllabus</span>
+          <button type="button" onclick="window.SmartStudyMenu && window.SmartStudyMenu.navigateSection('examtracker')" id="menuItem_examtracker" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl st-subtle border border-transparent hover:border-[var(--st-border)] text-[var(--st-text-head)] font-bold text-xs flex items-center justify-between active:scale-98 transition-all">
+            <span class="flex items-center gap-2.5"><span class="text-base">🎓</span> <span>Exam Syllabus & Timetable</span></span>
+            <span class="text-[10px] text-[var(--st-text-muted)]">➔</span>
           </button>
         </div>
-      </nav>
+
+        <!-- 3. QUICK WORKSPACE & THEME ACTIONS -->
+        <div class="space-y-1.5 pt-2 border-t border-[var(--st-border)]">
+          <span class="text-[10px] font-black uppercase tracking-wider text-[var(--st-text-muted)] px-1 block">Workspace & Appearance</span>
+          
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="window.SmartStudyMenu && window.SmartStudyMenu.runAction('addSubject')" class="min-h-[44px] px-3 py-2 rounded-2xl st-subtle border border-[var(--st-border)] hover:border-sky-500/40 text-[var(--st-text-head)] font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition-all">
+              <span>➕</span> <span>Add Subject</span>
+            </button>
+            <button type="button" onclick="window.SmartStudyMenu && window.SmartStudyMenu.runAction('manageSubjects')" class="min-h-[44px] px-3 py-2 rounded-2xl st-subtle border border-[var(--st-border)] hover:border-sky-500/40 text-[var(--st-text-head)] font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition-all">
+              <span>⚙️</span> <span>Manage</span>
+            </button>
+            <button type="button" onclick="window.SmartStudyMenu && window.SmartStudyMenu.runAction('examBlueprint')" class="min-h-[44px] px-3 py-2 rounded-2xl st-subtle border border-[var(--st-border)] hover:border-sky-500/40 text-[var(--st-text-head)] font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition-all">
+              <span>🎯</span> <span>Exam Target</span>
+            </button>
+            <button type="button" onclick="window.SmartStudyMenu && window.SmartStudyMenu.runAction('toggleTheme')" class="min-h-[44px] px-3 py-2 rounded-2xl st-subtle border border-[var(--st-border)] hover:border-sky-500/40 text-[var(--st-text-head)] font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition-all">
+              <span id="mobileThemeIcon">🌙</span> <span>Switch Theme</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. DATA BACKUP & RESTORE -->
+        <div class="space-y-1.5 pt-2 border-t border-[var(--st-border)]">
+          <span class="text-[10px] font-black uppercase tracking-wider text-[var(--st-text-muted)] px-1 block">Data Backup & Restore</span>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="window.SmartStudyMenu && window.SmartStudyMenu.runAction('backup')" class="min-h-[44px] px-3 py-2 rounded-2xl st-subtle border border-sky-500/25 bg-sky-500/5 text-sky-600 dark:text-sky-400 font-extrabold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition-all">
+              <span>📥</span> <span>Backup JSON</span>
+            </button>
+            <button type="button" onclick="window.SmartStudyMenu && window.SmartStudyMenu.runAction('restore')" class="min-h-[44px] px-3 py-2 rounded-2xl st-subtle border border-emerald-500/25 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 font-extrabold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition-all">
+              <span>📤</span> <span>Restore JSON</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Drawer Footer: Cloud Sync Status & Logout -->
+      <div class="p-4 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-[var(--st-border)] space-y-2">
+        <button type="button" id="btnHeaderCloudLogout" onclick="window.SmartStudyMenu && window.SmartStudyMenu.runAction('logout')" class="w-full min-h-[46px] py-2.5 px-4 rounded-2xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-500 font-extrabold text-xs flex items-center justify-center gap-2 active:scale-95 transition-all">
+          <span>🚪</span>
+          <span>Sign Out of Account</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Hidden nav button proxies to preserve existing switchTab() & ExamSyllabusModule references -->
+    <div class="hidden" aria-hidden="true">
+      <button type="button" id="navBtn_matrix"></button>
+      <button type="button" id="navBtn_spacedhub"></button>
+      <button type="button" id="navBtn_feynman"></button>
+      <button type="button" id="navBtn_analytics"></button>
+      <button type="button" id="navBtn_examtracker"></button>
     </div>
 
   <!-- MAIN SCROLLABLE MOBILE CONTENT CONTAINER -->
   <main class="app-scroll-body px-3.5 sm:px-5 pt-4 space-y-4 max-w-lg mx-auto w-full">
+
+    <!-- LIVE ASPIRANT PROFILE & MORE INFO SUMMARY STRIP -->
+    <div class="st-glass p-3.5 rounded-3xl border border-[var(--st-border)] flex items-center justify-between gap-3">
+      <div class="min-w-0 flex-1 space-y-0.5">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-[9px] font-mono font-black uppercase px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+            ● Realtime Profile
+          </span>
+          <span id="liveCardUserBatch" class="text-[9.5px] font-mono font-bold text-sky-600 dark:text-sky-400 truncate">
+            Aspirant Batch
+          </span>
+        </div>
+        <p id="liveCardUserBio" class="text-[11px] font-medium text-[var(--st-text-body)] truncate">
+          Tap Menu ➔ Edit Profile to update mobile, city, batch & strategy notes.
+        </p>
+      </div>
+      <button type="button" onclick="window.SmartStudyMenu && window.SmartStudyMenu.openEditProfileModal()" class="min-h-[40px] px-3 py-1.5 rounded-2xl st-subtle border border-sky-500/25 text-sky-600 dark:text-sky-400 font-extrabold text-[11px] flex items-center gap-1 flex-shrink-0 active:scale-95 transition-all">
+        <span>👤</span>
+        <span>Profile</span>
+      </button>
+    </div>
 
     <!-- ULTRA-PREMIUM EXECUTIVE TARGET EXAM COMMAND CARD -->
     <div class="relative overflow-hidden rounded-3xl st-glass border border-sky-500/25 p-4 shadow-xl space-y-3.5 bg-gradient-to-br from-white/95 via-sky-50/40 to-indigo-50/30 dark:from-slate-900/90 dark:via-slate-900/95 dark:to-sky-950/20">
@@ -2609,6 +2718,91 @@
         <button onclick="closeTrophyCaseModal()" class="w-full py-2 rounded-xl bg-amber-500 text-white font-black text-xs shadow-md">
           Continue ➔
         </button>
+      </div>
+    </div>
+
+    <!-- MODAL 10: EDIT PROFILE & MORE INFO MODAL (REALTIME SYNCED) -->
+    <div id="modalEditUserProfile" class="fixed inset-0 z-[1300] bg-black/85 backdrop-blur-md hidden flex items-end sm:items-center justify-center p-0 sm:p-4 pb-[env(safe-area-inset-bottom,0px)]">
+      <div class="relative overflow-hidden st-glass rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 w-full max-w-md max-h-[90dvh] flex flex-col space-y-3.5 st-animate-fade border border-sky-500/25 shadow-2xl bg-[var(--st-card-solid)]">
+        
+        <div class="flex items-center justify-between pb-3 border-b border-[var(--st-border)] flex-shrink-0">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center text-white text-lg font-black shadow-md flex-shrink-0">
+              👤
+            </div>
+            <div class="min-w-0">
+              <span class="text-[9px] font-mono font-black uppercase tracking-wider text-sky-600 dark:text-sky-400 block">Account & More Info</span>
+              <h3 class="font-display font-extrabold text-sm sm:text-base text-[var(--st-text-head)] truncate">Edit Aspirant Profile</h3>
+            </div>
+          </div>
+          <button type="button" onclick="window.SmartStudyMenu && window.SmartStudyMenu.closeEditProfileModal()" class="w-9 h-9 rounded-full st-subtle flex items-center justify-center text-sm text-[var(--st-text-muted)] hover:text-[var(--st-text-head)]">✕</button>
+        </div>
+
+        <form onsubmit="event.preventDefault(); window.SmartStudyMenu && window.SmartStudyMenu.saveEditedUserProfile();" class="flex-1 overflow-y-auto no-scrollbar space-y-3 pr-0.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="space-y-1">
+              <label class="block text-[10px] font-black uppercase tracking-wider text-[var(--st-text-muted)]">Full Name *</label>
+              <input type="text" id="editProfFullName" required class="w-full px-3 py-2.5 rounded-2xl st-subtle text-xs font-bold text-[var(--st-text-head)] outline-none border border-[var(--st-border)] focus:border-sky-500">
+            </div>
+            <div class="space-y-1">
+              <label class="block text-[10px] font-black uppercase tracking-wider text-[var(--st-text-muted)]">Mobile Number *</label>
+              <input type="tel" id="editProfMobile" required class="w-full px-3 py-2.5 rounded-2xl st-subtle text-xs font-mono font-bold text-[var(--st-text-head)] outline-none border border-[var(--st-border)] focus:border-sky-500">
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="block text-[10px] font-black uppercase tracking-wider text-[var(--st-text-muted)]">Account Email ID (Synced)</label>
+            <input type="email" id="editProfEmail" readonly class="w-full px-3 py-2.5 rounded-2xl st-subtle text-xs font-mono font-bold text-[var(--st-text-muted)] outline-none border border-[var(--st-border)] opacity-80 cursor-not-allowed">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="space-y-1">
+              <label class="block text-[10px] font-black uppercase tracking-wider text-[var(--st-text-muted)]">Target Exam</label>
+              <input type="text" id="editProfExamName" class="w-full px-3 py-2.5 rounded-2xl st-subtle text-xs font-bold text-[var(--st-text-head)] outline-none border border-[var(--st-border)] focus:border-sky-500">
+            </div>
+            <div class="space-y-1">
+              <label class="block text-[10px] font-black uppercase tracking-wider text-[var(--st-text-muted)]">Target Year / Stage</label>
+              <input type="text" id="editProfExamStage" class="w-full px-3 py-2.5 rounded-2xl st-subtle text-xs font-bold text-[var(--st-text-head)] outline-none border border-[var(--st-border)] focus:border-sky-500">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="space-y-1">
+              <label class="block text-[10px] font-black uppercase tracking-wider text-[var(--st-text-muted)]">City / State</label>
+              <input type="text" id="editProfCityState" placeholder="e.g., Lucknow, UP" class="w-full px-3 py-2.5 rounded-2xl st-subtle text-xs font-bold text-[var(--st-text-head)] outline-none border border-[var(--st-border)] focus:border-sky-500">
+            </div>
+            <div class="space-y-1">
+              <label class="block text-[10px] font-black uppercase tracking-wider text-[var(--st-text-muted)]">Daily Study Target (Hrs)</label>
+              <input type="number" id="editProfDailyHours" min="1" max="18" step="0.5" class="w-full px-3 py-2.5 rounded-2xl st-subtle text-xs font-mono font-bold text-[var(--st-text-head)] outline-none border border-[var(--st-border)] focus:border-sky-500">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="space-y-1">
+              <label class="block text-[10px] font-black uppercase tracking-wider text-[var(--st-text-muted)]">Batch / Optional Subjects</label>
+              <input type="text" id="editProfOptional" placeholder="e.g., Morning Batch • PSIR" class="w-full px-3 py-2.5 rounded-2xl st-subtle text-xs font-bold text-[var(--st-text-head)] outline-none border border-[var(--st-border)] focus:border-sky-500">
+            </div>
+            <div class="space-y-1">
+              <label class="block text-[10px] font-black uppercase tracking-wider text-[var(--st-text-muted)]">Dream Post / Goal Note</label>
+              <input type="text" id="editProfDreamGoal" placeholder="e.g., AIR Under 100" class="w-full px-3 py-2.5 rounded-2xl st-subtle text-xs font-bold text-[var(--st-text-head)] outline-none border border-[var(--st-border)] focus:border-sky-500">
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="block text-[10px] font-black uppercase tracking-wider text-[var(--st-text-muted)]">More Info / Strategy Bio</label>
+            <textarea id="editProfBioNotes" rows="2" placeholder="Personal study mantra, attempt number, or preparation notes..." class="w-full p-2.5 rounded-2xl st-subtle text-xs font-medium text-[var(--st-text-head)] outline-none border border-[var(--st-border)] focus:border-sky-500 resize-none"></textarea>
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--st-border)]">
+            <button type="button" onclick="window.SmartStudyMenu && window.SmartStudyMenu.closeEditProfileModal()" class="min-h-[42px] px-4 py-2 rounded-2xl st-subtle text-xs font-bold text-[var(--st-text-muted)]">
+              Cancel
+            </button>
+            <button type="submit" class="min-h-[42px] px-5 py-2 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-black text-xs shadow-md active:scale-95 transition-all">
+              Save Changes 💾
+            </button>
+          </div>
+        </form>
+
       </div>
     </div>
 
@@ -7358,6 +7552,8 @@
       let fbDb = null;
       let currentUserRecord = null;
       let syncDebounceTimer = null;
+      let liveProfileRef = null;
+      let liveProfileHandler = null;
 
       function encodeEmailKey(email) {
         return String(email || '')
@@ -7449,69 +7645,62 @@
         const logoutBtn = document.getElementById('btnHeaderCloudLogout');
         if (overlay) overlay.classList.add('hidden');
         if (logoutBtn) logoutBtn.classList.remove('hidden');
+        refreshLiveProfileDisplays();
       }
 
-      function collectUserSnapshot() {
-        const storageData = {};
+      function refreshLiveProfileDisplays() {
         try {
-          for (let i = 0; i < localStorage.length; i++) {
-            const k = localStorage.key(i);
-            if (k && (k.startsWith('super_trackkar_') || k.startsWith('st_') || k.startsWith('neokhata_exam_'))) {
-              storageData[k] = localStorage.getItem(k);
-            }
+          const p = (currentUserRecord && currentUserRecord.profile) ? currentUserRecord.profile : {};
+          const displayName = p.fullName || localStorage.getItem('st_student_name') || 'Aspirant';
+          const email = p.email || 'Offline Local Mode';
+          const examTitle = p.examStage ? `${p.examName || 'Exam'} (${p.examStage})` : (p.examName || localStorage.getItem('st_target_exam_name') || 'UPSC CSE');
+          const moreSummary = [
+            p.dailyTargetHours ? `${p.dailyTargetHours}h/day` : '',
+            p.cityState || '',
+            p.optionalSubjects || ''
+          ].filter(Boolean).join(' • ') || (p.dreamGoal || 'Target Active');
+
+          const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+          setEl('displayHeaderStudentName', displayName);
+          setEl('menuProfileName', displayName);
+          setEl('menuProfileEmail', email);
+          setEl('menuProfileExam', examTitle);
+          setEl('menuProfileMoreInfo', moreSummary);
+          setEl('liveCardUserBatch', [p.cityState, p.optionalSubjects, p.dailyTargetHours ? `${p.dailyTargetHours}h/day` : ''].filter(Boolean).join(' • ') || examTitle);
+          setEl('liveCardUserBio', p.bioNotes || p.dreamGoal || 'Tap Menu ➔ Edit Profile to update mobile, city, batch & strategy notes.');
+        } catch (e) {}
+      }
+
+      function detachRealtimeUserListener() {
+        try {
+          if (liveProfileRef && liveProfileHandler) {
+            liveProfileRef.off('value', liveProfileHandler);
           }
         } catch (e) {}
-        return {
-          activeStorageKey: (typeof getStorageKey === 'function') ? getStorageKey() : null,
-          appState: (typeof appState !== 'undefined' && appState) ? appState : null,
-          storage: storageData,
-          updatedAt: new Date().toISOString()
-        };
+        liveProfileRef = null;
+        liveProfileHandler = null;
       }
 
-      function applyUserSnapshotToLocal(userData) {
+      function attachRealtimeUserListener(uid) {
+        detachRealtimeUserListener();
+        if (!fbDb || !uid) return;
         try {
-          if (!userData || typeof userData !== 'object') return;
-          const profile = userData.profile || {};
-          if (profile.fullName) {
-            localStorage.setItem('st_student_name', profile.fullName);
-            if (typeof studentName !== 'undefined') studentName = profile.fullName;
-          }
-          if (profile.examName) {
-            const fullExamTitle = profile.examStage ? `${profile.examName} (${profile.examStage})` : profile.examName;
-            localStorage.setItem('st_target_exam_name', fullExamTitle);
-            if (typeof targetExamName !== 'undefined') targetExamName = fullExamTitle;
-          }
-          if (profile.dreamGoal) {
-            localStorage.setItem('st_target_manifesto', profile.dreamGoal);
-            if (typeof targetManifesto !== 'undefined') targetManifesto = profile.dreamGoal;
-          }
-
-          const workspace = userData.workspace || {};
-          if (workspace.storage && typeof workspace.storage === 'object') {
-            Object.keys(workspace.storage).forEach((k) => {
-              if (k && (k.startsWith('super_trackkar_') || k.startsWith('st_') || k.startsWith('neokhata_exam_'))) {
-                const v = workspace.storage[k];
-                if (typeof v === 'string') {
-                  localStorage.setItem(k, v);
-                }
+          liveProfileRef = fbDb.ref(`smart_study_users/${uid}`);
+          liveProfileHandler = function (snap) {
+            try {
+              const cloudVal = snap && snap.val ? snap.val() : null;
+              if (!cloudVal || !cloudVal.profile) return;
+              const localUpdated = currentUserRecord && currentUserRecord.workspace ? currentUserRecord.workspace.updatedAt : '';
+              const cloudUpdated = cloudVal.workspace ? cloudVal.workspace.updatedAt : '';
+              currentUserRecord = cloudVal;
+              localStorage.setItem(AUTH_SESSION_STORAGE_KEY, JSON.stringify(cloudVal));
+              refreshLiveProfileDisplays();
+              if (cloudUpdated && cloudUpdated !== localUpdated) {
+                applyUserSnapshotToLocal(cloudVal);
               }
-            });
-          }
-
-          if (workspace.appState && Array.isArray(workspace.appState.items)) {
-            const activeKey = (typeof getStorageKey === 'function') ? getStorageKey() : workspace.activeStorageKey;
-            if (activeKey) {
-              localStorage.setItem(activeKey, JSON.stringify(workspace.appState));
-            }
-            if (typeof loadActiveMonthState === 'function') loadActiveMonthState();
-          }
-
-          if (typeof updateStudentNameDisplay === 'function') updateStudentNameDisplay();
-          if (typeof updateExamDisplayInfo === 'function') updateExamDisplayInfo();
-          if (typeof updateManifestoDisplay === 'function') updateManifestoDisplay();
-          if (typeof renderAllComponents === 'function') renderAllComponents();
-          if (typeof refreshMetricsAndCharts === 'function') refreshMetricsAndCharts();
+            } catch (err) {}
+          };
+          liveProfileRef.on('value', liveProfileHandler);
         } catch (e) {}
       }
 
@@ -7572,6 +7761,68 @@
             }
           } catch (e) {}
         }, 1200);
+      }
+
+      function collectUserSnapshot() {
+        const storageMap = {};
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k !== AUTH_SESSION_STORAGE_KEY && (k.startsWith('super_trackkar_') || k.startsWith('st_') || k.startsWith('neokhata_exam_'))) {
+              storageMap[k] = localStorage.getItem(k);
+            }
+          }
+        } catch (e) {}
+        return {
+          activeStorageKey: (typeof getStorageKey === 'function') ? getStorageKey() : null,
+          appState: (typeof appState !== 'undefined' && appState) ? appState : null,
+          storage: storageMap,
+          updatedAt: new Date().toISOString()
+        };
+      }
+
+      function applyUserSnapshotToLocal(record) {
+        try {
+          if (!record) return;
+          const p = record.profile || {};
+          if (p.fullName) {
+            studentName = p.fullName;
+            localStorage.setItem('st_student_name', p.fullName);
+          }
+          if (p.examName) {
+            const fullExamTitle = p.examStage ? `${p.examName} (${p.examStage})` : p.examName;
+            targetExamName = fullExamTitle;
+            localStorage.setItem('st_target_exam_name', fullExamTitle);
+          }
+          if (p.dreamGoal) {
+            targetManifesto = p.dreamGoal;
+            localStorage.setItem('st_target_manifesto', p.dreamGoal);
+          }
+
+          const ws = record.workspace || {};
+          if (ws.storage && typeof ws.storage === 'object') {
+            Object.keys(ws.storage).forEach((k) => {
+              if (k && k !== AUTH_SESSION_STORAGE_KEY && typeof ws.storage[k] === 'string') {
+                localStorage.setItem(k, ws.storage[k]);
+              }
+            });
+          }
+
+          if (ws.appState && Array.isArray(ws.appState.items)) {
+            appState = ws.appState;
+            const key = (typeof getStorageKey === 'function') ? getStorageKey() : ws.activeStorageKey;
+            if (key) localStorage.setItem(key, JSON.stringify(appState));
+          } else if (typeof loadActiveMonthState === 'function') {
+            loadActiveMonthState();
+          }
+
+          if (typeof updateStudentNameDisplay === 'function') updateStudentNameDisplay();
+          if (typeof updateExamDisplayInfo === 'function') updateExamDisplayInfo();
+          if (typeof updateManifestoDisplay === 'function') updateManifestoDisplay();
+          if (typeof renderAllComponents === 'function') renderAllComponents();
+          if (typeof refreshMetricsAndCharts === 'function') refreshMetricsAndCharts();
+          refreshLiveProfileDisplays();
+        } catch (e) {}
       }
 
       function hookPersistenceForCloudSync() {
@@ -7674,6 +7925,7 @@
           localStorage.setItem(AUTH_SESSION_STORAGE_KEY, JSON.stringify(fullRecord));
 
           applyUserSnapshotToLocal(fullRecord);
+          attachRealtimeUserListener(uid);
           hideAuthGate();
           setGateStatus('');
           if (typeof showInAppToast === 'function') {
@@ -7748,6 +8000,7 @@
           currentUserRecord = dbRecord;
           localStorage.setItem(AUTH_SESSION_STORAGE_KEY, JSON.stringify(dbRecord));
           applyUserSnapshotToLocal(dbRecord);
+          attachRealtimeUserListener(dbRecord.uid);
           hideAuthGate();
           setGateStatus('');
 
@@ -7765,6 +8018,7 @@
         try {
           if (!window.confirm('Sign out of Smart Study Pro? Your progress is safely saved in the cloud.')) return;
           scheduleAutoCloudSync();
+          detachRealtimeUserListener();
           if (fbAuth && typeof fbAuth.signOut === 'function') {
             try { await fbAuth.signOut(); } catch (e) {}
           }
@@ -7788,6 +8042,7 @@
               currentUserRecord = parsedSession;
               hideAuthGate();
               applyUserSnapshotToLocal(parsedSession);
+              attachRealtimeUserListener(parsedSession.uid);
 
               const emailKey = encodeEmailKey(parsedSession.profile.email);
               const freshCloudRecord = await fetchUserRecordFromRealtimeDb(parsedSession.uid, emailKey);
@@ -7809,7 +8064,22 @@
         submitLogin,
         submitRegistration,
         handleLogout,
-        syncNow: scheduleAutoCloudSync
+        syncNow: scheduleAutoCloudSync,
+        getCurrentRecord: () => currentUserRecord,
+        updateProfileFields: async function (updates) {
+          if (!currentUserRecord) {
+            const email = (updates.email || 'aspirant@local.app').trim().toLowerCase();
+            currentUserRecord = { uid: generateLocalUid(email), profile: { email }, workspace: {} };
+          }
+          currentUserRecord.profile = Object.assign({}, currentUserRecord.profile || {}, updates, {
+            updatedAt: new Date().toISOString()
+          });
+          localStorage.setItem(AUTH_SESSION_STORAGE_KEY, JSON.stringify(currentUserRecord));
+          applyUserSnapshotToLocal(currentUserRecord);
+          const emailKey = encodeEmailKey(currentUserRecord.profile.email);
+          await saveUserRecordToRealtimeDb(currentUserRecord.uid, emailKey, currentUserRecord);
+          refreshLiveProfileDisplays();
+        }
       };
 
       if (document.readyState === 'loading') {
@@ -7817,6 +8087,177 @@
       } else {
         bootAuthGate();
       }
+    })();
+
+    // CONSOLIDATED HEADER MENU DRAWER & PROFILE EDIT CONTROLLER
+    (function () {
+      'use strict';
+
+      let isMenuOpen = false;
+
+      function updateMenuActiveHighlight(activeSection) {
+        const sections = ['matrix', 'spacedhub', 'feynman', 'analytics', 'examtracker'];
+        sections.forEach((sec) => {
+          const item = document.getElementById(`menuItem_${sec}`);
+          if (!item) return;
+          if (sec === activeSection) {
+            item.className = 'w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl bg-sky-500/15 border border-sky-500/30 text-sky-600 dark:text-sky-400 font-extrabold text-xs flex items-center justify-between active:scale-98 transition-all';
+          } else {
+            item.className = 'w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl st-subtle border border-transparent hover:border-[var(--st-border)] text-[var(--st-text-head)] font-bold text-xs flex items-center justify-between active:scale-98 transition-all';
+          }
+        });
+      }
+
+      function openMenu() {
+        try {
+          const drawer = document.getElementById('headerConsolidatedMenuDrawer');
+          const backdrop = document.getElementById('headerMenuBackdrop');
+          const btn = document.getElementById('btnHeaderConsolidatedMenu');
+          if (drawer) drawer.classList.remove('hidden');
+          if (backdrop) backdrop.classList.remove('hidden');
+          if (btn) btn.setAttribute('aria-expanded', 'true');
+          isMenuOpen = true;
+          if (typeof playHapticPop === 'function') playHapticPop(520, 'sine', 0.05);
+        } catch (e) {}
+      }
+
+      function closeMenu() {
+        try {
+          const drawer = document.getElementById('headerConsolidatedMenuDrawer');
+          const backdrop = document.getElementById('headerMenuBackdrop');
+          const btn = document.getElementById('btnHeaderConsolidatedMenu');
+          if (drawer) drawer.classList.add('hidden');
+          if (backdrop) backdrop.classList.add('hidden');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+          isMenuOpen = false;
+        } catch (e) {}
+      }
+
+      function toggleMenu() {
+        if (isMenuOpen) closeMenu();
+        else openMenu();
+      }
+
+      function navigateSection(sectionId) {
+        closeMenu();
+        updateMenuActiveHighlight(sectionId);
+        try {
+          if (sectionId === 'examtracker') {
+            if (window.ExamSyllabusModule && typeof window.ExamSyllabusModule.activateTab === 'function') {
+              window.ExamSyllabusModule.activateTab();
+            }
+          } else if (typeof switchTab === 'function') {
+            switchTab(sectionId);
+          }
+        } catch (e) {}
+      }
+
+      function runAction(actionName) {
+        closeMenu();
+        try {
+          if (actionName === 'addSubject' && typeof openSubjectModal === 'function') {
+            openSubjectModal();
+          } else if (actionName === 'manageSubjects' && typeof openManageDrawer === 'function') {
+            openManageDrawer();
+          } else if (actionName === 'examBlueprint' && typeof openExamSetupModal === 'function') {
+            openExamSetupModal();
+          } else if (actionName === 'toggleTheme' && typeof toggleAppTheme === 'function') {
+            toggleAppTheme();
+          } else if (actionName === 'backup' && window.SmartStudyBackupRestore) {
+            window.SmartStudyBackupRestore.backupData();
+          } else if (actionName === 'restore' && window.SmartStudyBackupRestore) {
+            window.SmartStudyBackupRestore.triggerRestore();
+          } else if (actionName === 'logout' && window.SmartStudyFirebaseAuth) {
+            window.SmartStudyFirebaseAuth.handleLogout();
+          }
+        } catch (e) {}
+      }
+
+      function openEditProfileModal() {
+        closeMenu();
+        try {
+          const rec = window.SmartStudyFirebaseAuth ? window.SmartStudyFirebaseAuth.getCurrentRecord() : null;
+          const p = (rec && rec.profile) ? rec.profile : {};
+
+          const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+          setVal('editProfFullName', p.fullName || localStorage.getItem('st_student_name') || 'Aspirant');
+          setVal('editProfMobile', p.mobile || '');
+          setVal('editProfEmail', p.email || 'aspirant@local.app');
+          setVal('editProfExamName', p.examName || localStorage.getItem('st_target_exam_name') || 'UPSC Civil Services');
+          setVal('editProfExamStage', p.examStage || '');
+          setVal('editProfCityState', p.cityState || '');
+          setVal('editProfDailyHours', p.dailyTargetHours || 8);
+          setVal('editProfOptional', p.optionalSubjects || '');
+          setVal('editProfDreamGoal', p.dreamGoal || localStorage.getItem('st_target_manifesto') || 'AIR Under 100');
+          setVal('editProfBioNotes', p.bioNotes || '');
+
+          const modal = document.getElementById('modalEditUserProfile');
+          if (modal) modal.classList.remove('hidden');
+        } catch (e) {}
+      }
+
+      function closeEditProfileModal() {
+        const modal = document.getElementById('modalEditUserProfile');
+        if (modal) modal.classList.add('hidden');
+      }
+
+      async function saveEditedUserProfile() {
+        try {
+          const getVal = (id) => (document.getElementById(id)?.value || '').trim();
+          const fullName = getVal('editProfFullName');
+          const mobile = getVal('editProfMobile');
+          const email = getVal('editProfEmail');
+          const examName = getVal('editProfExamName');
+          const examStage = getVal('editProfExamStage');
+          const cityState = getVal('editProfCityState');
+          const dailyTargetHours = parseFloat(getVal('editProfDailyHours') || '8') || 8;
+          const optionalSubjects = getVal('editProfOptional');
+          const dreamGoal = getVal('editProfDreamGoal');
+          const bioNotes = getVal('editProfBioNotes');
+
+          if (!fullName) {
+            if (typeof showInAppToast === 'function') showInAppToast('Full Name is required.', '⚠️');
+            return;
+          }
+
+          if (window.SmartStudyFirebaseAuth && typeof window.SmartStudyFirebaseAuth.updateProfileFields === 'function') {
+            await window.SmartStudyFirebaseAuth.updateProfileFields({
+              fullName,
+              mobile,
+              email,
+              examName,
+              examStage,
+              cityState,
+              dailyTargetHours,
+              optionalSubjects,
+              dreamGoal,
+              bioNotes
+            });
+          }
+
+          closeEditProfileModal();
+          if (typeof playHapticPop === 'function') playHapticPop(680, 'sine', 0.1);
+          if (typeof showInAppToast === 'function') showInAppToast('Profile & More Info updated in Realtime!', '✅');
+        } catch (e) {}
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (isMenuOpen) closeMenu();
+          closeEditProfileModal();
+        }
+      });
+
+      window.SmartStudyMenu = {
+        openMenu,
+        closeMenu,
+        toggleMenu,
+        navigateSection,
+        runAction,
+        openEditProfileModal,
+        closeEditProfileModal,
+        saveEditedUserProfile
+      };
     })();
   </script>
 </body>
